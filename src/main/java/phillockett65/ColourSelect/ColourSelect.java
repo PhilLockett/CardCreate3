@@ -273,7 +273,7 @@ public class ColourSelect extends GridPane {
         lastColour = colour;
         swatch.setFill(colour);
 
-        swatch.fireEvent(new ColourEvent(ColourEvent.COLOUR_CHANGE, colour));
+        swatch.fireEvent(new ColourEvent(ColourEvent.COLOUR_CHANGE, colour, opacity));
     }
 
     private void syncSwatch() {
@@ -598,19 +598,28 @@ public class ColourSelect extends GridPane {
         updateHSB();
     }
 
-    public void setColour(Color colour) {
-        Debug.trace(DD, "setColour(" + colour.toString() + ")");
+    public void setAlphaColour(Color colour) {
+        Debug.trace(DD, "setAlphaColour(" + colour.toString() + ")");
         opa = colour.getOpacity();
         syncOpacitySlider();
         setRGBColour(colour);
     }
 
+    public void setColour(Color colour) {
+        Debug.trace(DD, "setColour(" + colour.toString() + ")");
+        if (opacity) {
+            setAlphaColour(colour);
+        } else {
+            setRGBColour(colour);
+        }
+    }
+
     public double getMyWidth() { return width; }
     public double getMyHeight() { return height; }
 
-    public Color getColour() { return Color.hsb(hue, sat, val); }
+    public Color getHSBColour() { return Color.hsb(hue, sat, val); }
     public Color getAlphaColour() { return Color.hsb(hue, sat, val, opa); }
-
+    public Color getColour() { return opacity ? getAlphaColour() : getHSBColour(); }
 
     /**
      * Constructor.
@@ -618,7 +627,7 @@ public class ColourSelect extends GridPane {
      */
     public ColourSelect(boolean withAlpha) {
         super();
-        Debug.trace(DD, "ColourSelect() constructed.");
+        Debug.trace(DD, "ColourSelect(" + withAlpha + ") constructed.");
 
         opacity = withAlpha;
         buildGrid();
@@ -640,7 +649,7 @@ public class ColourSelect extends GridPane {
      }
  
     public void init() {
-        Debug.trace(DD, "ColourSelect() init()");
+        Debug.trace(DD, "ColourSelect.init()");
     }
  
 

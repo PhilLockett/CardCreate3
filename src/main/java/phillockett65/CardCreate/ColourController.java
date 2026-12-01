@@ -79,7 +79,7 @@ public class ColourController {
 
         colourPaletteGrid = buildPaletteGrid();
         colourSelect = new ColourSelect(true);
-        colourExtend = new ColourExtend();
+        colourExtend = new ColourExtend(true);
 
         colourPaletteVBox.getChildren().add(colourPaletteGrid);
         colourSelectVBox.getChildren().add(colourSelect);
@@ -345,7 +345,7 @@ public class ColourController {
         addColumnConstraint(grid, swatchWidth);
         addColumnConstraint(grid, 100.0);
 
-        final double rowHeight = 30.0;
+        final double rowHeight = 34.0;
         for (int i = 0; i < 10; ++i) {
             addRowConstraint(grid, rowHeight);
         }
