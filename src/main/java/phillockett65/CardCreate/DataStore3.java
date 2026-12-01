@@ -219,6 +219,7 @@ public class DataStore3 implements Serializable {
 
         DataStore3 dataStore = new DataStore3();
         dataStore.pull(model);
+        dataStore.dump();
 
         ObjectOutputStream objectOutputStream;
         try {
@@ -244,6 +245,7 @@ public class DataStore3 implements Serializable {
 
             DataStore3 dataStore = (DataStore3)objectInputStream.readObject();
             success = dataStore.push(model);
+            dataStore.dump();
         } catch (IOException e) {
             Debug.critical(DD, e.getMessage());
         } catch (ClassNotFoundException e) {
@@ -280,6 +282,39 @@ public class DataStore3 implements Serializable {
         if (model.isMpcCardSize()) return 3;
 
         return 0;
+    }
+
+
+    /************************************************************************
+     * Support code for debug.
+     */
+
+
+    /**
+     * Print data store on the command line.
+     */
+    public void dump() {
+        Debug.info(DD, "");
+        Debug.info(DD, "DataSore3:");
+        Debug.info(DD, "");
+        Debug.info(DD, "faceStyle: " + faceStyle);
+        Debug.info(DD, "indexStyle: " + indexStyle);
+        Debug.info(DD, "pipStyle: " + pipStyle);
+        Debug.info(DD, "");
+        Debug.info(DD, "manual: " + manual);
+        Debug.info(DD, "outputName: " + outputName);
+        Debug.info(DD, "suit: " + suit);
+        Debug.info(DD, "card: " + card);
+        Debug.info(DD, "");
+        Debug.info(DD, "cardSize: " + cardSize);
+        Debug.info(DD, "cardHeightPX = " + cardHeightPX);
+        Debug.info(DD, "cardWidthPX = " + cardWidthPX);
+        Debug.info(DD, "colourList[" + colourList.size() + "] = { ");
+        int i = 0;
+        for (String s : colourList)
+            Debug.info(DD, "  " + i++ + " " + s);
+        Debug.info(DD, "}");
+        Debug.info(DD, "");
     }
 
 }

@@ -2630,16 +2630,29 @@ public class Model {
 
 
 
+    private static int bob(double value) {
+        return (int)(value * 255.0);
+    }
+    public static String colourToString(Color colour) {
+        final Double red = colour.getRed();
+        final Double green = colour.getGreen();
+        final Double blue = colour.getBlue();
+        final Double opacity = colour.getOpacity();
+
+        return String.format("#%02X%02X%02X%02X", bob(red), bob(green), bob(blue), bob(opacity));
+    }
+
+
     /**
      * Used by DataStore3 to get the latest colours.
      * @return the list of colours.
      */
     public ArrayList<String> buildColourList() {
-
-        ArrayList<String> dataList = new ArrayList<String>(colours.length);
-
-        for (int i = 0; i < colours.length; ++i) {
-            dataList.add(colours[i].toString());
+        final int MAX = colours.length;
+        
+        ArrayList<String> dataList = new ArrayList<String>(MAX);
+        for (int i = 0; i < MAX; ++i) {
+            dataList.add(colourToString(colours[i]));
         }
 
         return dataList;
